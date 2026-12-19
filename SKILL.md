@@ -1,26 +1,26 @@
 ---
 name: build-live2d
-description: 从角色三视图、设定图、分层 PSD 或已有工程制作、修复、验收 Live2D Cubism 和 VTube Studio 模型。用于 OC 转 VTuber、图生参考、拆件补绘、头转九宫格、闭眼口型、头发物理、手势骨骼、袖子材质、肩肘拉伸、逐帧检查、面捕参数与安装打包。Use for Live2D turnaround to rig, ArtMesh, deformers, gestures, physics and runtime QA.
+description: Build, repair and review Live2D Cubism and VTube Studio models from turnarounds, character sheets, layered PSDs or existing projects. Use for reference image generation, layer separation, ArtMesh and deformer setup, face tracking, hair physics, hand poses, sleeve deformation, frame inspection, hotkeys and packaging.
 ---
 
-# 从设定到直播模型
+# From character sheet to live tracking
 
-以用户指定的角色标准和最新修正为准。每次继续前定位最新可编辑源、已交付版本、用户实际使用的配置和上次最差帧。分别记录版本，避免新安装包沿用旧参数。先读项目约定。按任务范围执行，问答、仅改数值或重新打包无需重画角色。
+Follow the user's current character specification and latest corrections. On resuming a project, identify the editable source, last delivered build, active tracking configuration and worst reported frame. These may be different revisions. Read the project's instructions first. For configuration or packaging changes alone, preserve unrelated settings and skip artwork generation.
 
-## 按以下顺序制作
+## Production sequence
 
-1. 盘点正侧背、表情、分层稿、模型和动作，确认哪些工具能生图、写原生工程、导出和播放。保存旧版只读副本。给每个可见差异指定要比较的姿势与机位。缺少某一面时先处理有依据的部分，标出推测的隐面。只有会改变角色身份且无资料可裁决的冲突才提问。
-2. **先看再改。** 按 [参考与原画](references/art.md) 打开原图和原版实拍帧，生成同机位、同动作参考，实际打开并记录差异后再改造型、网格、物理或动作。新角色用中立原画作基线。生图不可用时保留待补项，继续可验证的准备工作，禁止把提示词当成已生成的画面。
-3. 按 [绑定与故障处理](references/rig.md) 从中立姿势建立可回退版本。先做一只眼、一组斜转和一条深弯手臂的代表性测试，再批量扩展。每次只更换一个变量，重放原来最差的姿势。姿势有误先改轨迹或遮挡，体积有误先改轮廓，最后修高光与褶皱。遇到布料弹簧感或纸片感读 [五篇研究和对照实验](references/cloth.md)。
-4. 按 [验收与交付](references/release.md) 重开原生工程并加载实际导出物，制作旧版、独立参考、新版的同帧画面。亲自检查正常速度、慢放和关键局部，找出最差帧，修正并重跑。没有视频播放工具就解码成有序帧和局部图，明确查看范围。用户要求每帧生图时逐帧执行并核对清单，能力不足时报告已完成数和缺口。
-5. 交付时先给最容易看出变化的画面、动作名与帧号，再给可编辑工程、运行包、操作方式和实测边界。记录哪些文件真正生成、哪些客户端实际打开、哪些缺陷仍可见。不要把验证留给用户。未能运行某一阶段时给出具体原因，继续完成独立的其他阶段。
+1. Inventory front, side and back views, expressions, separated art, model and motions. Identify tools for image generation, native editing, export and playback. Keep an untouched baseline. List each visible discrepancy and the camera and pose that expose it. Mark inferred surfaces when views are missing. Ask only about unresolved conflicts that change character identity.
+2. **Inspect matching references before editing.** Follow [Art preparation](references/art.md). Open the original art and actual playback frames, generate references for the target poses, inspect them and record differences before changing art, meshes, physics or motion. For a new character use the neutral drawing as the baseline. If generation is unavailable, mark the gap and continue independent preparation. A prompt alone does not count as a generated image.
+3. Follow [Rigging and repairs](references/rig.md). Save a recoverable neutral pose. Test one eye, a diagonal head turn and a deeply bent arm before extending the rig. Change one variable at a time and replay the worst case. Check trajectory and occlusion before volume, then refine lighting and folds. For rubbery or flat sleeves, consult [cloth studies and experiments](references/cloth.md).
+4. Follow [Playback and delivery](references/release.md). Reopen the native project and load the exported files. Compare baseline, independent reference and result at matching timestamps internally. Inspect normal speed, slow motion and enlarged details. Repair the worst frames and repeat. If playback is unavailable, decode ordered frames and report the scope of inspection. If the user requests AI generation for every frame, track each frame individually and disclose missing ones.
+5. Present the finished model first. Keep iteration history private unless the user requests comparisons. Include pose names, relevant frame numbers, editable source, runtime package, usage notes and known limitations as appropriate. Separate generated files, checks actually run, clients opened and observed defects. Complete all checks the environment supports before handing off.
 
-## 可直接执行的检查
+## Offline checks
 
-在技能目录运行以下命令。脚本只用 Python 3 标准库，路径含空格时加引号。
+Run from the skill root with Python 3 and its standard library. Quote paths containing spaces.
 
-- python3 scripts/audit.py model 角色目录/角色.model3.json 。核对运行文件、动作、物理、快捷键引用。需要检查快捷键时加 --vts 角色目录/角色.vtube.json。
-- python3 scripts/audit.py widths 帧表.csv seam cap  。输出各动作肩缝和袖山的最大偏离与帧号。列名可替换，数据定义见验收说明。
-- python3 scripts/audit.py frames 旧版目录 参考目录 新版目录 --count 78 --out compare.html 。每个动作单独执行，生成本地三栏逐帧查看页。图片保留原路径。页面不能代替实际检查。
+- `python3 scripts/audit.py model Avatar/Avatar.model3.json --vts Avatar/Avatar.vtube.json` checks file references and keyboard assignments. Omit the optional VTS argument when unavailable.
+- `python3 scripts/audit.py widths frames.csv seam cap` reports peak deviations per gesture. Substitute the relevant column names. See the release guide for measurement rules.
+- `python3 scripts/audit.py frames before reference after --count 78 --out compare.html` builds a local three-column viewer for one motion. Keep image paths intact. Open the page and inspect the frames.
 
-角色名、画布、角度、骨长、臂数、服装、动作数量及物理参数由当前素材决定。非人类角色用相应的结构锚点替换人体关节。不要把前一个角色的比例、素材或身份 ID 复制到新角色。
+Derive canvas size, anatomy, motion range, clothing and physics from each character. Use equivalent landmarks for nonhuman rigs. Never copy another character's measurements, assets or model ID into a new identity.

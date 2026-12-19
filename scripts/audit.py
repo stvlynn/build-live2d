@@ -97,7 +97,7 @@ def frames(a):
         cols.append(urls)
     a.out.write_text("""<!doctype html><meta charset="utf-8"><title>Live2D</title>
 <style>body{background:#132031;color:white;font:18px system-ui}img{width:33.33%}input{width:65%}</style>
-<p>旧版 / 参考 / 新版　← → 切帧</p><input type=range min=1 value=1><output></output><div><img><img><img></div>
+<p>Baseline / Reference / Result &nbsp; Use the left and right arrow keys to step through frames.</p><input type=range min=1 value=1><output></output><div><img><img><img></div>
 <script>const data="""+json.dumps(cols)+""", s=document.querySelector('input');
 s.max=data[0].length;
 function draw(){document.querySelector('output').textContent=s.value+' / '+s.max;

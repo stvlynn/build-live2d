@@ -1,24 +1,24 @@
-# 参考图与分层原画
+# Reference images and layered art
 
-## 先确定同一个角色
+## Establish identity
 
-打开原图，确认侧面朝向、是否镜像、后视图左右关系。标明角色自身左右和观众左右。用头顶骨点、下颏、肩峰、骨盆和足底对齐比例，帽顶与发梢单独记录。用肩线和眼线检查透视，三张画风或焦距不同的图先统一正交尺度。正面定宽度和五官间距，侧面定鼻尖、下巴、耳轴、帽沿和胸廓的深度，背面定发束、衣缝与饰件根部。不要把三张图硬拉到同宽。
+Open each supplied image. Check profile direction, mirroring and left/right correspondence in the rear view. Distinguish character left from viewer left. Align the skull crown, chin, shoulders, pelvis and soles. Measure hat and hair separately. Compare eye and shoulder lines for perspective drift. Normalize scale before measuring views drawn with different lenses. Use the front for widths and spacing, the profile for nose, chin, ear axis, brim and chest depth, and the rear for hair roots, seams and accessory attachment points. Preserve natural differences in projected width.
 
-建立特征表，写下部位、视图依据、关键点坐标、固有色、遮挡者、左右差异、允许变化和不确定项。以头宽或瞳距归一化。检查眼镜是否贴鼻梁、发夹在正确一侧、后结会否从侧面露边。贝雷帽先核对头围、帽口、重力方向和偏垂量，保留帽顶不对称的塌陷，避免帽檐上方出现一个完整半球。现实结构有疑问时查实物照片或结构资料，记录来源。
+Record each feature's source view, landmarks, base color, occluders, asymmetry, permitted variation and uncertainties. Normalize by head width or pupil distance. Check the glasses bridge, hair clip side and visibility of rear bows in profile. For a beret, establish head circumference, opening, gravity and overhang. Let the crown settle asymmetrically. Consult real object references when construction is uncertain and record sources.
 
-## 用生图工具制作参照
+## Generate and inspect references
 
-给工具传入用户原画、对应视图、同帧姿势或骨架示意。先做中立姿势校准，再生成各角度与表情。重要视图各自输出，拼图只用于初筛。逐张放大检查，拒收改脸、镜像、缺手指、裁肘、衣纹方向或结构错误的参考。局部有误只重生相应局部或帧。保留原始图与筛选记录，拒收图不计入通过数。
+Supply the original design, relevant view and a pose frame or skeleton guide. Calibrate with a neutral pose before generating turns and expressions. Request individual images for critical views. Use grids for screening. Enlarge each result and reject identity drift, mirroring, missing digits, cropped elbows, incorrect seams or impossible folds. Regenerate only failed regions or frames. Keep originals and a rejection log.
 
-可按任务填充以下提示词。
+Adapt this prompt to the shot.
 
-> 按附件 A 的正侧背设定画同一角色，附件 B 只提供姿势。固定正交机位、画幅、肩宽、光源、衣服裁片、线宽和固有色。保留 [特征与左右关系]。只改变 [关节、方向、表情]。画出 [可见面]，让 [遮挡物] 挡住 [隐面]。保持 [构图边界]，纯色背景，无文字和标尺。不要继承 B 的拉伸或错位。
+> Draw the character from turnaround A. Use image B only for pose. Match the orthographic camera, framing, shoulder width, lighting, garment panels, line weight and base colors. Preserve [features and laterality]. Change only [joint, direction or expression]. Show [visible surfaces] with [occluder] covering [hidden surface]. Keep [crop boundaries]. Use a plain background without text or rulers. Correct any stretching or displacement in B.
 
-- 头部先做水平与俯仰的负极值、零、正极值共九格，再补半程与四角，单测歪头。自然闭眼、笑眼、眨眼半程、张嘴和抬眉另做近景。
-- 手臂给出肩肘腕坐标、掌心方向、前后深度、肘窝位置和袖口椭圆。先画全身验证比例，再画相同机位的袖子局部。需要连续图时每帧同时传原始设定与目标姿势，邻帧仅辅助连续性，防止累计漂移。双手动作不能靠简单镜像。
-- 逐帧记录 clip、frame、time、目标参数、原始图路径、参考类别、生成批次和格号、是否通过、拒收原因及修正。以源视频时间戳为准，恒帧率时第 k 帧时间为 (k−1)/fps。不能从一张首尾图推断全部中间帧。
-- 另用等长骨架和独立体积截面渲染过渡参考时，标为三维参考。共享目标轨迹可核对投影与遮挡，不能证明原轨迹合理。举例，12 张生成姿势加 951 张程序渲染图不能写成 951 次生图。若要求全部 AI 绘制，程序帧不能抵扣。
+- Sample minimum, neutral and maximum yaw and pitch in a nine-pose grid. Add intermediate angles, corner transitions and isolated roll. Request close-ups of relaxed closure, smiling eyes, half blinks, open mouth and raised brows.
+- For arms, specify shoulder, elbow and wrist positions, palm orientation, depth ordering, inner elbow and cuff ellipse. Verify proportions in the full shot before requesting details. For sequences, anchor every frame to the original design and target pose. Use neighbors only for continuity. Check each hand independently.
+- Log clip, frame, time, target parameters, source path, reference type, generation batch and cell, acceptance, rejection reason and correction. Use source timestamps. At constant frame rate, one-based frame k occurs at (k−1)/fps. Endpoints alone cannot establish intermediate motion.
+- Label independently rendered volumetric guides as 3D references. Sharing a skeleton isolates projection and overlap but cannot validate the trajectory itself. Count AI-generated poses, interpolated images, procedural renders and inspected frames separately. Never substitute renders for requested AI-generated frames.
 
-## 制作可变形原画
+## Prepare the layers
 
-按前后遮挡拆分，在统一画布上保留注册点。把会露出的皮肤、眼白、头皮、颈侧、袖内和后发补完整。沿运动极值扫描露底区域再补绘。将轮廓线、底色、接触阴影和可变化高光按实际控制需要拆开。保留半透明边缘，黑白和高饱和底色各查一次白边、漏色与夹缝。单层显隐检查后合成对齐原画。导入分层文件后再次核对混合模式、蒙版、透明度、层序、颜色和尺寸。把新绘素材与仅用于比对的参考分目录保存。
+Separate parts by depth while keeping common canvas coordinates and registration marks. Reconstruct skin, sclera, scalp, neck, sleeve interiors and rear hair exposed at extreme poses. Sweep the motion range for uncovered areas. Separate linework, fill, contact shadows and moving highlights where independent controls are useful. Preserve semi-transparent edges. Check on black, white and saturated backgrounds for halos, gaps and color bleed. Toggle layers individually and overlay the neutral composite on the original. After import, check blending, masks, opacity, order, color and size again. Keep reference images separate from production art.
