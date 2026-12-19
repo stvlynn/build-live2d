@@ -8,13 +8,6 @@ An agent skill for building and reviewing Live2D characters from front, side and
 
 *Lynn · Three poses rendered from the exported model.*
 
-<details>
-<summary>Explore all 13 gestures and a close-up of the hands</summary>
-
-![Lynn's 13 gestures with English labels and motion durations](docs/images/gestures.png)
-
-</details>
-
 ## Quick start
 
 Clone the repository into your project or a compatible agent's skills directory.
@@ -51,4 +44,4 @@ The scripts do not extract landmarks or render models. Image generation, native 
 
 ## License
 
-[MIT](LICENSE) covers original scripts and documentation. The Lynn character design and preview images are shown for reference and are excluded from the MIT license. No model source files, SDKs or third-party applications are bundled. Referenced research and third-party software retain their own terms. This project is independently maintained.
+[MIT](LICENSE) covers original scripts and documentation. The Lynn character design and preview image are shown for reference and are excluded from the MIT license. No model source files, SDKs or third-party applications are bundled. Referenced research and third-party software retain their own terms. This project is independently maintained.
