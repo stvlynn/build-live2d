@@ -4,6 +4,30 @@
 
 An agent skill for turning front, side and back character sheets into a Live2D production plan, rig and review workflow. The instructions and production notes are in Chinese. Ask your agent to respond in your preferred language.
 
+## Lynn model previews
+
+From left to right, the columns show **v14 playback, a 3D pose reference and v15 playback** using the same arm trajectories. Look at the heart gesture in the middle row, frame 24. In v14, deep folds run along the forearm. In v15, short folds gather inside the elbow and a longer crease extends from the cuff.
+
+![Matching frames of Lynn waving, forming a heart and saluting across v14, the 3D reference and v15](docs/images/sleeve-comparison.jpg)
+
+<details>
+<summary>View all 13 gestures and a close-up of the hands</summary>
+
+The top row pairs gesture 13 with a detail of the hands. The remaining 12 poses show how wrists and cuffs overlap during one-handed, two-handed and face-touching gestures.
+
+![Lynn performing 13 gestures including a wave, thumbs-up, heart and salute](docs/images/gestures.png)
+
+</details>
+
+<details>
+<summary>View the nine head poses</summary>
+
+This preview comes from the head rigging stage. Columns vary yaw and rows vary pitch. Compare the corners with the neutral center pose to check how the glasses sit on the nose, how the far eye narrows and how the jaw turns.
+
+![Nine combinations of yaw and pitch at minus 30, zero and plus 30 degrees](docs/images/head-angles.jpg)
+
+</details>
+
 ## Quick start
 
 Clone the repository into your project or a compatible agent's skills directory.
@@ -40,4 +64,4 @@ The scripts do not extract landmarks or render models. Image generation, native 
 
 ## License
 
-[MIT](LICENSE) covers original scripts and documentation. No character assets, SDKs or third-party applications are bundled. Referenced research and third-party software retain their own terms. This project is independently maintained.
+[MIT](LICENSE) covers original scripts and documentation. The Lynn character design and preview images are shown for reference and are excluded from the MIT license. No model source files, SDKs or third-party applications are bundled. Referenced research and third-party software retain their own terms. This project is independently maintained.
