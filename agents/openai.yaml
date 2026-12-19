@@ -1,0 +1,4 @@
+interface:
+  display_name: "Live2D 三视图制作与动效验收"
+  short_description: "从角色三视图完成原画拆分、原生绑定、逐帧对照和直播模型交付"
+  default_prompt: "请用 $build-live2d 从我的三视图制作 Live2D 模型，先生成同机位参考，再绑定并回放导出成品。"
