@@ -4,9 +4,9 @@
 
 An agent skill for building and reviewing Live2D characters from front, side and back views. It covers layered artwork, Cubism rigging, gesture animation and VTube Studio setup.
 
-![Lynn waves, forms a heart with both hands and salutes in a three-second loop](docs/images/lynn.gif)
+![Lynn winks with a peace sign, cheers with both fists and raises a finger](docs/images/lynn-gestures.gif)
 
-*Lynn in motion · Rendered from the exported Live2D model · [View still poses](docs/images/lynn.png)*
+[Peace sign](docs/images/peace.gif) · [Cheer](docs/images/cheer.gif) · [Point up](docs/images/idea.gif) · [Still poses](docs/images/lynn-poses.png)
 
 ## Install
 
